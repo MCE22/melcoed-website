@@ -188,8 +188,10 @@ const showroom: Photo[] = shoot.showroom.length
 
 export const photos: Partial<Record<PhotoSlotName, SlotItem[]>> = {
   'home-hero': [close.brassBlanks],
-  'home-heritage': [close.sign],
-  'home-services': [shop.craftsman],
+  // Redesign: the newer showroom photo reads current; the building stays on About.
+  'home-heritage': [showroom[0], close.sign],
+  // Redesign: the clean calipers close-up instead of the cluttered bench shot.
+  'home-services': [...shoot.calipers, shop.craftsman],
   findings: [
     ...shoot.velvet,
     { src: findingsBoards, alt: 'Sample boards covered with hundreds of stamped jewelry findings, mounted on purple and teal panels' },

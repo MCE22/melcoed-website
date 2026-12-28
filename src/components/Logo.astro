@@ -1,42 +1,93 @@
 ---
-// Plate logo: the official image (src/assets/brand/mce-plate.png), served as WebP with a PNG fallback.
+// Logo.
+// - variant "wordmark" (header): the small seal plus a clean MEL-CO-ED wordmark. Modern and legible
+//   at any size; the seal carries the heritage.
+// - variant "plate" / "primary" / "compact" (footer, About): the official plate image
+//   (src/assets/brand/mce-plate.png), served as WebP with a PNG fallback.
 import { Picture } from 'astro:assets';
-import { platePng, brandAlt } from '../data/brand';
+import { platePng, sealPng, brandAlt } from '../data/brand';
+import { site } from '../data/site';
 
 interface Props {
-  /** Kept for callers; both variants use the same plate image. */
-  variant?: 'compact' | 'primary';
-  /** Largest rendered width in px (CSS may show it smaller; height follows proportions). */
+  variant?: 'wordmark' | 'plate' | 'compact' | 'primary';
+  /** Largest rendered width in px for the plate (CSS may show it smaller; height follows proportions). */
   width?: number;
   link?: boolean;
   eager?: boolean;
 }
-const { width = 150, link = true, eager = true } = Astro.props;
+const { variant = 'plate', width = 150, link = true, eager = true } = Astro.props;
 const loading = eager ? 'eager' : 'lazy';
+const wordmark = variant === 'wordmark';
 const widths = [width, width * 2].filter((w) => w <= platePng.width);
+const Tag = link ? 'a' : 'span';
 ---
 
-{
-  link ? (
-    <a href="/" class="logo">
-      <Picture src={platePng} formats={['webp']} fallbackFormat="png" widths={widths} sizes={`${width}px`} alt={`${brandAlt} (home)`} loading={loading} />
-    </a>
-  ) : (
-    <span class="logo">
-      <Picture src={platePng} formats={['webp']} fallbackFormat="png" widths={widths} sizes={`${width}px`} alt={brandAlt} loading={loading} />
-    </span>
-  )
-}
+<Tag href={link ? '/' : undefined} class:list={['logo', { 'logo--wordmark': wordmark }]} aria-label={link ? `${brandAlt} (home)` : undefined}>
+  {
+    wordmark ? (
+      <>
+        <Picture src={sealPng} formats={['webp']} fallbackFormat="png" widths={[48, 96]} sizes="48px" alt="" loading={loading} class="logo__seal" />
+        <span class="logo__text" aria-hidden={link ? 'true' : undefined}>
+          <span class="logo__name">Mel-Co-Ed</span>
+          <span class="logo__sub">Est. {site.foundingYear} · Rhode Island</span>
+        </span>
+      </>
+    ) : (
+      <Picture src={platePng} formats={['webp']} fallbackFormat="png" widths={widths} sizes={`${width}px`} alt={link ? `${brandAlt} (home)` : brandAlt} loading={loading} />
+    )
+  }
+</Tag>
 <style>
   .logo {
     display: inline-block;
     flex: none;
     line-height: 0;
+    color: var(--ink);
+    text-decoration: none;
   }
-  .logo :global(img) {
+  .logo:not(.logo--wordmark) :global(img) {
     display: block;
     width: 100%;
     height: auto;
     filter: drop-shadow(0 2px 3px rgb(27 24 21 / 0.25));
+  }
+  .logo--wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    line-height: 1;
+  }
+  .logo--wordmark :global(.logo__seal),
+  .logo--wordmark :global(picture) {
+    display: block;
+    width: 40px;
+    height: auto;
+  }
+  .logo__text {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .logo__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .logo__sub {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+  }
+  @media (min-width: 48rem) {
+    .logo--wordmark :global(.logo__seal),
+    .logo--wordmark :global(picture) {
+      width: 44px;
+    }
+    .logo__name {
+      font-size: 1.45rem;
+    }
   }
 </style>

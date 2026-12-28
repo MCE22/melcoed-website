@@ -16,7 +16,7 @@ const hasSearch = isLive('/search/');
 <header class="site-header">
   <div class="wrap bar">
 
-    <Logo width={290} />
+    <Logo variant="wordmark" />
 
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul class="nav__list">
@@ -158,8 +158,8 @@ const hasSearch = isLive('/search/');
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--cream) 94%, transparent);
-    backdrop-filter: saturate(1.2) blur(8px);
+    background: color-mix(in srgb, var(--cream) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--rule);
   }
   /* the header runs a little wider than body content so the large plate, nav and CTA fit */
@@ -171,35 +171,14 @@ const hasSearch = isLive('/search/');
     align-items: center;
     gap: 1.5rem;
   }
-  /* Plate is the hero of the header; it eases to a compact size once the page scrolls. */
+  /* Wordmark header: compact, with a slightly tighter bar once the page scrolls. */
   .bar :global(.logo) {
-    width: 188px;
-    padding-block: 0.6rem;
-    transition:
-      width var(--dur) var(--ease),
-      padding var(--dur) var(--ease);
-  }
-  @media (min-width: 48rem) {
-    .bar :global(.logo) {
-      width: 240px;
-    }
-  }
-  @media (min-width: 80rem) {
-    .bar :global(.logo) {
-      width: 290px;
-      padding-block: 0.75rem;
-    }
+    padding-block: 0.8rem;
+    transition: padding var(--dur) var(--ease);
   }
   :global(.site-header.is-condensed) .bar :global(.logo) {
-    width: 140px;
-    padding-block: 0.45rem;
+    padding-block: 0.55rem;
   }
-  @media (min-width: 80rem) {
-    :global(.site-header.is-condensed) .bar :global(.logo) {
-      width: 180px;
-    }
-  }
-
 
   .tools {
     display: flex;
