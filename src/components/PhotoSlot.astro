@@ -81,11 +81,13 @@ const sizes = gallery ? '(min-width: 40rem) 50vw, 100vw' : '(min-width: 72rem) 7
   }
   /* Chrome-rimmed frame, matching the map and heritage frames */
   /* Dark frame with a brass hairline: suits moody shots on wood or steel */
+  /* Same frame as single photos: white mat, hairline border, soft shadow (tokens in global.css). */
   .photo-slot__frame {
     margin: 0;
-    padding: 0;
-    background: #14110e;
-    border: 1px solid var(--rule);
+    padding: var(--frame-pad);
+    background: var(--frame-bg);
+    border: 1px solid var(--frame-line);
+    box-shadow: var(--frame-shadow);
   }
   .photo-slot__frame :global(img) {
     display: block;

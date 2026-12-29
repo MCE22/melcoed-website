@@ -62,11 +62,15 @@ const widths = [480, 800, 1200, 1600, 2000];
 )}
 
 <style>
+  /* Every photo gets the same frame: white mat, hairline border, soft shadow (tokens in global.css). */
   .media {
     position: relative;
     margin: 0;
     overflow: hidden;
-    background: #14110e;
+    padding: var(--frame-pad);
+    background: var(--frame-bg);
+    border: 1px solid var(--frame-line);
+    box-shadow: var(--frame-shadow);
   }
   /* Empty slot: a clean dark frame until the photo arrives (listed in the content checklist) */
   .media--empty {
@@ -111,8 +115,8 @@ const widths = [480, 800, 1200, 1600, 2000];
   /* Visible label on illustrations, kept inside the un-faded part of the frame */
   .media__illus {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    right: var(--frame-pad);
+    bottom: var(--frame-pad);
     left: 22%;
     padding: 0.7rem 0.9rem;
     background: rgb(20 17 14 / 0.84);
@@ -128,6 +132,6 @@ const widths = [480, 800, 1200, 1600, 2000];
     color: var(--brass-light);
   }
   .media--fade-none .media__illus {
-    left: 0;
+    left: var(--frame-pad);
   }
 </style>

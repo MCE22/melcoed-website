@@ -33,6 +33,12 @@
   --rule: #e3e6ea; /* hairlines on white */
   --rule-dark: rgb(214 178 107 / 0.2); /* hairlines on dark */
   --grid-line: rgb(255 255 255 / 0.045); /* blueprint grid on dark */
+  /* Photo frame: every photo sits in a thin white mat with a hairline border (owner, Dec 2026).
+     Dark sections swap in the dark values below. */
+  --frame-pad: 6px;
+  --frame-bg: #ffffff;
+  --frame-line: #dfe3e8;
+  --frame-shadow: 0 1px 2px rgb(15 18 21 / 0.05), 0 18px 40px -24px rgb(15 18 21 / 0.35);
 
   /* Legacy names → new palette (pages written for earlier designs use these) */
   --red: var(--oxblood);
@@ -246,6 +252,13 @@ h4 {
 }
 :is(.section--ink, .section--navy, .section--teal, .sign, .dark) :is(.eyebrow, .ribbon, .label) {
   --eyebrow: var(--brass-light);
+}
+
+/* Photo frames on dark backgrounds */
+:is(.dark, .section--ink, .section--navy, .section--teal) {
+  --frame-bg: #171b21;
+  --frame-line: rgb(255 255 255 / 0.14);
+  --frame-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.75);
 }
 
 /* ---------- Layout ---------- */
