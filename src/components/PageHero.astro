@@ -1,6 +1,7 @@
 ---
-// Interior page header: breadcrumbs, brass eyebrow, uppercase block-sans title with an
-// oxblood second line, lead, optional actions (slot), and an optional hard-edged photo. `variant="dark"` is the charcoal version (About page).
+// Interior page header (redesign, Dec 2026): graphite on the blueprint grid, like the Home hero.
+// Breadcrumbs, mono eyebrow, title with a brass second line, lead, optional actions (slot) and an
+// optional framed photo. `variant="light"` is a white version for pages that need it.
 import MediaSlot from './MediaSlot.astro';
 import type { Crumb } from '../lib/schema';
 import type { PhotoSlotName } from '../data/photos';
@@ -19,7 +20,7 @@ interface Props {
   /** Smaller headline for long titles (e.g. buyer-question pages). */
   size?: 'default' | 'question';
 }
-const { title, accent, ribbon, lead, breadcrumbs = [], photo, photoTodo = 'Hero photo: dark, moody product shot', variant = 'light', size = 'default' } = Astro.props;
+const { title, accent, ribbon, lead, breadcrumbs = [], photo, photoTodo = 'Hero photo: dark, moody product shot', variant = 'dark', size = 'default' } = Astro.props;
 const accentText = accent ? accent.replace(/[.!?]?$/, '.') : undefined;
 // Never break the company name across lines (U+2011 non-breaking hyphen).
 const nb = (s: string) => s.replace(/Mel-Co-Ed/g, 'Mel\u2011Co\u2011Ed');
@@ -71,12 +72,26 @@ const titleText = nb(title);
 
 <style>
   .page-hero {
-    padding-block: 2rem 3rem;
+    padding-block: 2.25rem 3.25rem;
     border-bottom: 1px solid var(--rule);
   }
   .page-hero--dark {
-    background: var(--char);
-    border-bottom-color: var(--brass);
+    background-color: var(--char);
+    background-image:
+      radial-gradient(50rem 26rem at 90% 0%, rgb(201 154 69 / 0.12), transparent 60%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      auto,
+      48px 48px,
+      48px 48px;
+    border-bottom: 0;
+  }
+  .page-hero--dark h1 {
+    color: #fff;
+  }
+  .page-hero--dark .page-hero__accent {
+    color: var(--brass-light);
   }
   .page-hero__grid {
     display: grid;
@@ -122,9 +137,10 @@ const titleText = nb(title);
     list-style: none;
     margin: 0 0 2rem;
     padding: 0;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-400);
   }

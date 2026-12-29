@@ -36,9 +36,21 @@ export const site = {
   hoursText: ['Mon–Thu 7:30am–4:30pm ET', 'Fri 7:30am–3:30pm ET'],
   // TODO: Google review link (Google Business Profile > Ask for reviews > copy link). The footer's "Leave us a Google review" link appears once this is set.
   googleReviewUrl: null as string | null,
-  // Used for schema.org `sameAs`. Add the Google Business Profile link when it exists.
-  sameAs: ['https://www.linkedin.com/company/mel-co-ed-inc/', 'https://www.facebook.com/melcoed'] as string[],
+  // Social profiles: shown as icons in the footer and used for schema.org `sameAs`.
+  // A profile with url: null stays hidden until its address is filled in.
+  social: [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/mel-co-ed-inc/' },
+    { name: 'Facebook', url: 'https://www.facebook.com/melcoed' },
+    { name: 'Instagram', url: null }, // TODO: Instagram profile URL
+  ] as { name: 'LinkedIn' | 'Facebook' | 'Instagram'; url: string | null }[],
+  // Extra schema.org `sameAs` links (e.g. the Google Business Profile) beyond the social profiles.
+  sameAsExtra: [] as string[],
 } as const;
+
+/** Social profiles that have an address. */
+export const socialLinks = site.social.filter((s): s is { name: typeof s.name; url: string } => !!s.url);
+/** Every profile URL for schema.org `sameAs`. */
+export const sameAs = [...socialLinks.map((s) => s.url), ...site.sameAsExtra];
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${fullAddress}`)}`;

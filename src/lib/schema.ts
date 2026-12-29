@@ -3,7 +3,7 @@
 // (WebPage, BreadcrumbList, FAQPage, Product). Nodes cross-reference by @id so
 // search engines and AI crawlers resolve them to a single business entity.
 
-import { site } from '../data/site';
+import { site, sameAs } from '../data/site';
 import { tagline } from '../data/facts';
 
 const abs = (path: string) => new URL(path, site.url).toString();
@@ -67,7 +67,7 @@ export function organizationNode(): Node {
   if (site.email) node.email = site.email;
   if (site.geo) node.geo = { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng };
   if (site.openingHours) node.openingHours = site.openingHours;
-  if (site.sameAs.length) node.sameAs = site.sameAs;
+  if (sameAs.length) node.sameAs = sameAs;
   return node;
 }
 

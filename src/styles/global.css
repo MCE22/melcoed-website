@@ -261,6 +261,13 @@ h4 {
   --frame-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.75);
 }
 
+/* One color grade for every photo: a touch crisper and cooler, so shots from different years
+   and phones read as one set. */
+.media img,
+.photo-slot__frame img {
+  filter: contrast(1.05) saturate(0.9) brightness(1.02);
+}
+
 /* ---------- Layout ---------- */
 .wrap {
   width: 100%;
@@ -286,7 +293,11 @@ h4 {
   color: var(--cream);
 }
 .section--navy {
-  background: var(--navy);
+  background-color: var(--char);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
   color: var(--cream);
 }
 :is(.section--ink, .section--navy, .section--teal, .dark) :is(h1, h2, h3) {
@@ -429,7 +440,11 @@ h4 {
   isolation: isolate;
   padding: 2.25rem 1.5rem;
   border-radius: var(--radius);
-  background: var(--char);
+  background-color: var(--char);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
   color: var(--cream);
 }
 .sign :is(h1, h2, h3) {
@@ -452,12 +467,26 @@ h4 {
 }
 
 /* ---------- Cards and tiles ---------- */
+/* Redesign: bordered white panels in a tight grid, like the Home services. */
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: var(--space-3) 0 0;
-  border-top: 1px solid var(--rule);
+  padding: 1.5rem 1.5rem 1.75rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+.grid:has(> .card),
+.grid:has(> article.card),
+.grid:has(> a.card) {
+  gap: 1rem;
+}
+:is(.section--ink, .section--navy, .section--teal, .dark) .card {
+  background: var(--char-700);
+  border-color: rgb(255 255 255 / 0.1);
 }
 .card h3 {
   margin-bottom: 0.6rem;
@@ -474,7 +503,8 @@ h4 {
 }
 .card--link:hover {
   color: inherit;
-  border-color: var(--oxblood);
+  border-color: var(--brass);
+  background: var(--paper);
 }
 .card--link h3 {
   transition: color var(--dur-fast) var(--ease);
@@ -525,9 +555,13 @@ h4 {
   }
 }
 .specs dt {
-  font-weight: 600;
-  font-size: var(--fs-small);
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  padding-top: 0.2em;
 }
 .specs dd {
   margin: 0;
@@ -538,7 +572,7 @@ h4 {
   border-color: var(--rule-dark);
 }
 :is(.section--ink, .section--navy, .section--teal, .sign, .dark) .specs dt {
-  color: var(--paper);
+  color: var(--brass-light);
 }
 :is(.section--ink, .section--navy, .section--teal, .sign, .dark) .specs dd {
   color: var(--cream-200);
@@ -593,7 +627,7 @@ h4 {
   padding: 0;
   margin: 0 0 1.5rem;
   display: grid;
-  gap: 1.75rem;
+  gap: 1rem;
 }
 @media (min-width: 40rem) {
   .steps {
@@ -606,20 +640,32 @@ h4 {
   }
 }
 .step {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--brass);
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--brass);
 }
 .step__n {
   display: block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 2rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8rem;
   line-height: 1;
-  color: var(--gold);
-  margin-bottom: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--brass-text);
+  margin-bottom: 1rem;
 }
 .step p {
+  margin-bottom: 0;
   color: var(--ink-600);
+}
+:is(.section--ink, .section--navy, .section--teal, .dark) .step {
+  background: var(--char-700);
+  border-color: rgb(255 255 255 / 0.1);
+  border-top-color: var(--brass-light);
+}
+:is(.section--ink, .section--navy, .section--teal, .dark) .step__n {
+  color: var(--brass-light);
 }
 .audience {
   list-style: none;
